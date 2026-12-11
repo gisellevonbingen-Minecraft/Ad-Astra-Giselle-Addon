@@ -1,0 +1,28 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"conditions": [
+		{
+			"type": "forge:mod_loaded",
+			"modid": "sophisticatedbackpacks"
+		}
+	],
+	"pattern": [
+		" N ",
+		"OCO",
+		"OOO"
+	],
+	"key": {
+		"N": {
+			"tag": "ad_astra_platform:netherite_ingots"
+		},
+		"O": {
+			"tag": "ad_astra_platform:ostrum_plates"
+		},
+		"C": {
+			"item": "ad_astra_giselle_addon:spbackbacks_oxygen_can_upgrade"
+		}
+	},
+	"result": {
+		"item": "ad_astra_giselle_addon:spbackbacks_netherite_oxygen_can_upgrade"
+	}
+}

@@ -8,6 +8,10 @@
   "block.ad_astra_giselle_addon.rocket_sensor": "로켓 센서",
   
   "item.ad_astra_giselle_addon.oxygen_can": "산소 캔",
+  "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade": "산소 캔 업그레이드",
+  "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade.tooltip": "백팩의 탱크 업그레이드에 저장된 산소를 우주 호흡성에 공급합니다.",
+  "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade": "네더라이트 산소 캔 업그레이드",
+  "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade.tooltip": "고온 행성에서도 백팩의 탱크 업그레이드에 저장된 산소를 우주 호흡성에 공급합니다.",
   "item.ad_astra_giselle_addon.netherite_oxygen_can": "네더라이트 산소 캔",
   "item.ad_astra_giselle_addon.creative_oxygen_can": "크리에이티브 산소 캔",
   "item.ad_astra_giselle_addon.sliding_door_key": "미닫이문 열쇠",

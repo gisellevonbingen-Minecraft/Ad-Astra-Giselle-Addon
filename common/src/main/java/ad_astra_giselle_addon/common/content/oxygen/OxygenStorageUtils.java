@@ -149,7 +149,7 @@ public class OxygenStorageUtils
 
 		}
 
-		return null;
+		return CompatibleManager.getOxygenStorage(item);
 	}
 
 	public static long insert(LivingEntity living, long amount)

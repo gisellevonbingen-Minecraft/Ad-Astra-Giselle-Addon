@@ -4,7 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import ad_astra_giselle_addon.common.compat.create.CreateCompat;
+import ad_astra_giselle_addon.common.content.oxygen.IOxygenStorage;
+import earth.terrarium.botarium.api.item.ItemStackHolder;
 
 public class CompatibleManager
 {
@@ -39,9 +43,22 @@ public class CompatibleManager
 
 	}
 
+	@Nullable
+	public static IOxygenStorage getOxygenStorage(ItemStackHolder item)
+	{
+		return DELEGATE.getOxygenStorage(item);
+	}
+
 	public static interface Delegate
 	{
 		List<CompatibleMod> getMods();
+
+		@Nullable
+		default IOxygenStorage getOxygenStorage(ItemStackHolder item)
+		{
+			return null;
+		}
+
 	}
 
 }
