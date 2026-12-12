@@ -53,7 +53,13 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	{
 		if (SOPHISTICATED_BACKPACKS.isLoaded())
 		{
-			return SOPHISTICATED_BACKPACKS.getOxygenStorage(item);
+			IOxygenStorage storage = SOPHISTICATED_BACKPACKS.getOxygenStorage(item);
+
+			if (storage != null)
+			{
+				return storage;
+			}
+
 		}
 
 		return null;
