@@ -1,0 +1,20 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"conditions": [
+		{
+			"type": "forge:mod_loaded",
+			"modid": "sophisticatedbackpacks"
+		}
+	],
+	"ingredients": [
+		{
+			"item": "ad_astra_giselle_addon:netherite_oxygen_can"
+		},
+		{
+			"item": "sophisticatedbackpacks:upgrade_base"
+		}
+	],
+	"result": {
+		"item": "ad_astra_giselle_addon:spbackbacks_netherite_oxygen_can_upgrade"
+	}
+}

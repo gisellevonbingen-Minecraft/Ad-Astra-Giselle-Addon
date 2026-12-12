@@ -5,6 +5,10 @@
   "block.ad_astra_giselle_addon.rocket_sensor": "Rocket Sensor",
   
   "item.ad_astra_giselle_addon.oxygen_can": "Oxygen Can",
+  "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade": "Oxygen Can Upgrade",
+  "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade.tooltip": "Supplies Space Breathing with oxygen from the backpack's Tank Upgrade.",
+  "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade": "Netherite Oxygen Can Upgrade",
+  "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade.tooltip": "Supplies Space Breathing with oxygen from the backpack's Tank Upgrade, including on hot planets.",
   "item.ad_astra_giselle_addon.netherite_oxygen_can": "Netherite Oxygen Can",
   "item.ad_astra_giselle_addon.creative_oxygen_can": "Creative Oxygen Can",
   
