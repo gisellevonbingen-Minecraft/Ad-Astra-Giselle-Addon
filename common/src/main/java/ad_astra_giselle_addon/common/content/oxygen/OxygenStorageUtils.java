@@ -169,7 +169,7 @@ public class OxygenStorageUtils
 
 		}
 
-		return null;
+		return CompatibleManager.getOxygenStorage(slot);
 	}
 
 	public static long insert(Player living, long amount)

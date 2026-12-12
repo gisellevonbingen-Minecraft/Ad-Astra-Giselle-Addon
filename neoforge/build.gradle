@@ -60,6 +60,8 @@ dependencies {
     implementation "dev.engine-room.flywheel:flywheel-neoforge-${mc_version}:${flywheel_version}"
     implementation "com.tterrag.registrate:Registrate:${registrate_version}"
     implementation "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${mc_version}"
+    implementation "curse.maven:sophisticated-backpacks-422301:${sophisticated_backpacks_file}"
+    implementation "curse.maven:sophisticated-core-618298:${sophisticated_core_file}"
 
     // Runtiem Only
     runtimeOnly "curse.maven:the-one-probe-245211:${top_file}"

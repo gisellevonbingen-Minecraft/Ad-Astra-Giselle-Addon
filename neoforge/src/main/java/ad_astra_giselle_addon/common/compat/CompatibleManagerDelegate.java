@@ -4,10 +4,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.jetbrains.annotations.Nullable;
+
 import ad_astra_giselle_addon.common.compat.atm.AllthemodiumCompat;
 import ad_astra_giselle_addon.common.compat.curios.CuriosCompat;
 import ad_astra_giselle_addon.common.compat.mekanism.MekanismCompat;
 import ad_astra_giselle_addon.common.compat.pneumaticcraft.PneumaticCraftCompat;
+import ad_astra_giselle_addon.common.compat.sophisticatedbackpacks.SophisticatedBackpacksCompat;
+import ad_astra_giselle_addon.common.content.oxygen.IOxygenStorage;
+import ad_astra_giselle_addon.common.item.StorageSlotContext;
 
 public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 {
@@ -16,6 +21,7 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	public static final MekanismCompat MEKANISM;
 	public static final PneumaticCraftCompat PNEUMATICCRAFT;
 	public static final AllthemodiumCompat ALL_THE_MODIUM;
+	public static final SophisticatedBackpacksCompat SOPHISTICATED_BACKPACKS;
 
 	static
 	{
@@ -24,6 +30,7 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 		mods.add(MEKANISM = new MekanismCompat());
 		mods.add(PNEUMATICCRAFT = new PneumaticCraftCompat());
 		mods.add(ALL_THE_MODIUM = new AllthemodiumCompat());
+		mods.add(SOPHISTICATED_BACKPACKS = new SophisticatedBackpacksCompat());
 
 		MODS = Collections.unmodifiableList(mods);
 	}
@@ -32,6 +39,18 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	public List<CompatibleMod> getMods()
 	{
 		return MODS;
+	}
+
+	@Override
+	@Nullable
+	public IOxygenStorage getOxygenStorage(StorageSlotContext slot)
+	{
+		if (SOPHISTICATED_BACKPACKS.isLoaded())
+		{
+			return SOPHISTICATED_BACKPACKS.getOxygenStorage(slot);
+		}
+
+		return null;
 	}
 
 }
