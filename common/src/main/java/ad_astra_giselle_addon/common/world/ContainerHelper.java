@@ -9,7 +9,7 @@ public class ContainerHelper
 	public static StorageSlotContext getItem(Container container, int slot)
 	{
 		WrappedVanillaContainer outerContainer = new WrappedVanillaContainer(container);
-		return StorageSlotContext.ofSlot(outerContainer, outerContainer.get(slot));
+		return StorageSlotContext.ofSlot(outerContainer, outerContainer.get(slot), () -> container.getItem(slot), stack -> container.setItem(slot, stack));
 	}
 
 }

@@ -1,5 +1,8 @@
 package ad_astra_giselle_addon.common.item;
 
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+
 import earth.terrarium.common_storage_lib.context.ItemContext;
 import earth.terrarium.common_storage_lib.context.impl.IsolatedSlotContext;
 import earth.terrarium.common_storage_lib.item.impl.noops.NoOpsItemContainer;
@@ -15,44 +18,74 @@ public class StorageSlotContext implements ItemContext
 {
 	private final CommonStorage<ItemResource> outerContainer;
 	private final StorageSlot<ItemResource> mainSlot;
+	private final Supplier<ItemStack> liveGetter;
+	private final Consumer<ItemStack> liveSetter;
 
 	public static StorageSlotContext ofIsolated(ItemStack stack)
 	{
-		return ofContext(new IsolatedSlotContext(stack));
+		return ofContext(new IsolatedSlotContext(stack), () -> stack, $ ->
+		{
+		});
 	}
 
-	public static StorageSlotContext ofContext(ItemContext context)
+	public static StorageSlotContext ofContext(ItemContext context, Supplier<ItemStack> liveGetter, Consumer<ItemStack> liveSetter)
 	{
-		return new StorageSlotContext(context.outerContainer(), context.mainSlot());
+		return ofSlot(context.outerContainer(), context.mainSlot(), liveGetter, liveSetter);
 	}
 
-	public static StorageSlotContext ofSlot(StorageSlot<ItemResource> mainSlot)
+	public static StorageSlotContext ofSlot(StorageSlot<ItemResource> mainSlot, Supplier<ItemStack> liveGetter, Consumer<ItemStack> liveSetter)
 	{
-		return ofSlot(NoOpsItemContainer.NO_OPS, mainSlot);
+		return ofSlot(NoOpsItemContainer.NO_OPS, mainSlot, liveGetter, liveSetter);
 	}
 
-	public static StorageSlotContext ofSlot(CommonStorage<ItemResource> outerContainer, StorageSlot<ItemResource> mainSlot)
+	public static StorageSlotContext ofSlot(CommonStorage<ItemResource> outerContainer, StorageSlot<ItemResource> mainSlot, Supplier<ItemStack> liveGetter, Consumer<ItemStack> liveSetter)
 	{
-		return new StorageSlotContext(outerContainer, mainSlot);
+		return new StorageSlotContext(outerContainer, mainSlot, liveGetter, liveSetter);
 	}
 
-	private StorageSlotContext(CommonStorage<ItemResource> outerContainer, StorageSlot<ItemResource> mainSlot)
+	private StorageSlotContext(CommonStorage<ItemResource> outerContainer, StorageSlot<ItemResource> mainSlot, Supplier<ItemStack> liveGetter, Consumer<ItemStack> liveSetter)
 	{
 		this.outerContainer = outerContainer;
 		this.mainSlot = mainSlot;
+		this.liveGetter = liveGetter;
+		this.liveSetter = liveSetter;
 	}
 
-	public Item getItem()
+	public ItemStack getLiveOrSlotStack()
+	{
+		return this.liveGetter == null ? this.getSlotStack() : this.liveGetter.get();
+	}
+
+	public Item getSlotItem()
 	{
 		return this.getResource().getItem();
 	}
 
-	public ItemStack getItemStack()
+	public ItemStack getSlotStack()
 	{
 		return ResourceStack.toItemStack(this.mainSlot.getContents());
 	}
 
-	public boolean update(ItemStack stack)
+	public ItemStack getLiveStack()
+	{
+		return this.liveGetter == null ? ItemStack.EMPTY : this.liveGetter.get();
+	}
+
+	public boolean setLiveOrSlotStack(ItemStack stack)
+	{
+		if (this.liveSetter != null)
+		{
+			this.liveSetter.accept(stack);
+			return true;
+		}
+		else
+		{
+			return this.setSlotStack(stack);
+		}
+
+	}
+
+	public boolean setSlotStack(ItemStack stack)
 	{
 		if (this.mainSlot instanceof ModifiableItemSlot modifiable)
 		{

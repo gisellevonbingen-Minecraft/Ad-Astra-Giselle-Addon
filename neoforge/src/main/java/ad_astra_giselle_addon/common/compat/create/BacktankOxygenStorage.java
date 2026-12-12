@@ -18,7 +18,7 @@ public class BacktankOxygenStorage implements IOxygenStorage
 {
 	public static IOxygenStorage getOxygenStroage(StorageSlotContext slot)
 	{
-		if (slot.getItem() instanceof BacktankItem item)
+		if (slot.getSlotItem() instanceof BacktankItem item)
 		{
 			return new BacktankOxygenStorage(slot, item.getMaterial());
 		}
@@ -38,15 +38,14 @@ public class BacktankOxygenStorage implements IOxygenStorage
 	@Override
 	public long extractOxygen(@Nullable LivingEntity living, long amount, boolean simulate)
 	{
-		ItemStack stack = this.getSlot().getItemStack();
+		ItemStack stack = this.getSlot().getLiveOrSlotStack();
 		int air = BacktankUtil.getAir(stack);
 		long neededAir = this.toAir(amount);
-		int usingAir =  (int)Math.min(air, neededAir);
+		int usingAir = (int) Math.min(air, neededAir);
 
 		if (!simulate)
 		{
 			BacktankUtil.consumeAir(living, stack, usingAir);
-			this.getSlot().update(stack);
 		}
 
 		return this.toAmount(usingAir);
@@ -55,14 +54,14 @@ public class BacktankOxygenStorage implements IOxygenStorage
 	@Override
 	public long getOxygenAmount()
 	{
-		int air = BacktankUtil.getAir(this.getSlot().getItemStack());
+		int air = BacktankUtil.getAir(this.getSlot().getLiveOrSlotStack());
 		return this.toAmount(air);
 	}
 
 	@Override
 	public long getOxygenCapacity()
 	{
-		int air = BacktankUtil.maxAir(this.getSlot().getItemStack());
+		int air = BacktankUtil.maxAir(this.getSlot().getLiveOrSlotStack());
 		return this.toAmount(air);
 	}
 

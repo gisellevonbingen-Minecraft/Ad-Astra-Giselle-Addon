@@ -39,9 +39,8 @@ public enum ItemUsableResource
 			{
 				if (!simulate)
 				{
-					ItemStack stack = context.getItemStack();
+					ItemStack stack = context.getLiveOrSlotStack();
 					stack.hurtAndBreak((int) amount, living, slot);
-					context.update(stack);
 				}
 
 				return amount;

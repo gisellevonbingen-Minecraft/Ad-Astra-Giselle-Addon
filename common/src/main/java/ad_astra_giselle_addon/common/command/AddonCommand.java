@@ -195,7 +195,7 @@ public class AddonCommand
 				fluidContainer.insert(FluidResource.of(ModFluids.OXYGEN.get()), Integer.MAX_VALUE, false);
 			}
 
-			return context.getItemStack();
+			return context.getSlotStack();
 		}
 
 	}

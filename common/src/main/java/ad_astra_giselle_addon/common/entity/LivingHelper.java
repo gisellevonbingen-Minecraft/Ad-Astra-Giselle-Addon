@@ -61,6 +61,11 @@ public class LivingHelper
 		return list;
 	}
 
+	public static StorageSlotContext getInteractionHand(Player living, InteractionHand hand)
+	{
+		return StorageSlotContext.ofContext(PlayerContext.ofHand(living, hand), () -> living.getItemInHand(hand), stack -> living.setItemInHand(hand, stack));
+	}
+
 	@Nullable
 	public static StorageSlotContext getEquipmentSlot(Player living, EquipmentSlot slot)
 	{
@@ -68,11 +73,11 @@ public class LivingHelper
 		{
 			if (slot == EquipmentSlot.MAINHAND)
 			{
-				return StorageSlotContext.ofContext(PlayerContext.ofHand(living, InteractionHand.MAIN_HAND));
+				return getInteractionHand(living, InteractionHand.MAIN_HAND);
 			}
 			else if (slot == EquipmentSlot.OFFHAND)
 			{
-				return StorageSlotContext.ofContext(PlayerContext.ofHand(living, InteractionHand.OFF_HAND));
+				return getInteractionHand(living, InteractionHand.OFF_HAND);
 			}
 
 		}
@@ -80,7 +85,8 @@ public class LivingHelper
 		{
 			if (slot == EquipmentSlot.FEET || slot == EquipmentSlot.LEGS || slot == EquipmentSlot.CHEST || slot == EquipmentSlot.HEAD)
 			{
-				return StorageSlotContext.ofContext(PlayerContext.ofSlot(living, Inventory.INVENTORY_SIZE + slot.getIndex()));
+				PlayerContext context = PlayerContext.ofSlot(living, Inventory.INVENTORY_SIZE + slot.getIndex());
+				return StorageSlotContext.ofContext(context, () -> living.getItemBySlot(slot), stack -> living.setItemSlot(slot, stack));
 			}
 
 		}
@@ -95,7 +101,7 @@ public class LivingHelper
 
 		for (int i = 0; i < living.getInventory().getContainerSize(); i++)
 		{
-			list.add(StorageSlotContext.ofContext(getInventorySlot(living, i)));
+			list.add(getInventorySlot(living, i));
 		}
 
 		list.addAll(DELEGATE.getExtraEquipmentSlots(living));
@@ -104,7 +110,7 @@ public class LivingHelper
 
 	public static StorageSlotContext getInventorySlot(Player living, int slot)
 	{
-		return StorageSlotContext.ofContext(PlayerContext.ofSlot(living, slot));
+		return StorageSlotContext.ofContext(PlayerContext.ofSlot(living, slot), () -> living.getInventory().getItem(slot), stack -> living.getInventory().setItem(slot, stack));
 	}
 
 	public static interface Delegate

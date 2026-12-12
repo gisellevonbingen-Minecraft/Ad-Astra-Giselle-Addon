@@ -60,7 +60,7 @@ public class OxygenStorageUtils
 
 		for (StorageSlotContext slot : array)
 		{
-			if (slot.getItem() instanceof CreativeOxygenCanItem)
+			if (slot.getSlotItem() instanceof CreativeOxygenCanItem)
 			{
 				continue;
 			}
@@ -106,7 +106,7 @@ public class OxygenStorageUtils
 			return isInfinifySource(slot);
 		}), slots.stream().filter(item ->
 		{
-			return !(item.getItem() instanceof CreativeOxygenCanItem);
+			return !(item.getSlotItem() instanceof CreativeOxygenCanItem);
 		}).filter(slot ->
 		{
 			var oxygenStorage = OxygenStorageUtils.get(slot);
@@ -126,7 +126,7 @@ public class OxygenStorageUtils
 
 	public static boolean isInfinifySource(StorageSlotContext slot)
 	{
-		return slot.getItem() instanceof CreativeOxygenCanItem type && !type.getFluids(slot.getItemStack(), slot).getResource(0).isBlank();
+		return slot.getSlotItem() instanceof CreativeOxygenCanItem type && !type.getFluids(slot.getSlotStack(), slot).getResource(0).isBlank();
 	}
 
 	@Nullable
@@ -139,7 +139,7 @@ public class OxygenStorageUtils
 			return oxygenCharger;
 		}
 
-		if (slot.getItem() instanceof IOxygenStorageItem oxygenStorageItem)
+		if (slot.getSlotItem() instanceof IOxygenStorageItem oxygenStorageItem)
 		{
 			return oxygenStorageItem.getOxygenStorage(slot);
 		}
@@ -155,13 +155,13 @@ public class OxygenStorageUtils
 
 		}
 
-		if (slot.getItemStack().is(AddonTags.Items.OXYGEN_STORAGES))
+		if (slot.getSlotStack().is(AddonTags.Items.OXYGEN_STORAGES))
 		{
 			CommonStorage<FluidResource> fluidContainer = slot.find(FluidApi.ITEM);
 
 			if (fluidContainer != null)
 			{
-				ItemStack stack = slot.getItemStack();
+				ItemStack stack = slot.getSlotStack();
 				boolean canUseOnCold = stack.is(AddonTags.Items.OXYGEN_STORAGES_COLD);
 				boolean canUseOnHot = stack.is(AddonTags.Items.OXYGEN_STORAGES_HOT);
 				return new FluidContainerOxygenStorage(fluidContainer, canUseOnCold, canUseOnHot);
@@ -180,7 +180,7 @@ public class OxygenStorageUtils
 			{
 				break;
 			}
-			else if (slot.getItem() instanceof OxygenCanItem)
+			else if (slot.getSlotItem() instanceof OxygenCanItem)
 			{
 				CommonStorage<FluidResource> tank = slot.find(FluidApi.ITEM);
 				ResourceStack<FluidResource> containedStack = tank.size() == 0 ? ResourceStack.EMPTY_FLUID : tank.getContents(0);

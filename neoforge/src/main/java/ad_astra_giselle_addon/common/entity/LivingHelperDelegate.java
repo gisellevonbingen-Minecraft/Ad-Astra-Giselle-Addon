@@ -39,7 +39,7 @@ public class LivingHelperDelegate implements LivingHelper.Delegate
 
 					if (!item.isEmpty())
 					{
-						list.add(StorageSlotContext.ofSlot(container, container.get(i)));
+						list.add(getCuriosSlot(itemHandler, container, i));
 					}
 
 				}
@@ -49,6 +49,11 @@ public class LivingHelperDelegate implements LivingHelper.Delegate
 		}
 
 		return list;
+	}
+
+	private StorageSlotContext getCuriosSlot(IItemHandlerModifiable itemHandler, CommonItemContainer container, int slot)
+	{
+		return StorageSlotContext.ofSlot(container, container.get(slot), () -> itemHandler.getStackInSlot(slot), stack -> itemHandler.setStackInSlot(slot, stack));
 	}
 
 }

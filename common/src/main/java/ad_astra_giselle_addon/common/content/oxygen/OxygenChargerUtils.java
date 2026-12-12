@@ -40,7 +40,7 @@ public class OxygenChargerUtils
 
 		for (StorageSlotContext slot : slots)
 		{
-			Item item = slot.getItem();
+			Item item = slot.getSlotItem();
 
 			if (item instanceof SpaceSuitItem || item instanceof ZipGunItem)
 			{
@@ -73,7 +73,7 @@ public class OxygenChargerUtils
 	@Nullable
 	public static IOxygenCharger get(StorageSlotContext slot)
 	{
-		if (slot.getItem() instanceof IOxygenChargerItem oxygenChargerItem)
+		if (slot.getSlotItem() instanceof IOxygenChargerItem oxygenChargerItem)
 		{
 			return oxygenChargerItem.getOxygenCharger(slot);
 		}

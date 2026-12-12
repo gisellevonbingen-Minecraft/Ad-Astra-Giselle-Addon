@@ -111,7 +111,7 @@ public class OxygenCanItem extends Item implements FluidProvider.Item, IOxygenCh
 			player.sendSystemMessage(TranslationUtils.descriptionChargeMode(nextMode));
 		}
 
-		return InteractionResultHolder.pass(slot.getItemStack());
+		return InteractionResultHolder.pass(slot.getSlotStack());
 	}
 
 	@Override

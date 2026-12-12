@@ -53,7 +53,7 @@ public class CanUpgradeRecipe extends ShapedRecipe
 
 		}
 
-		return result.getItemStack();
+		return result.getSlotStack();
 	}
 
 	public static class Serializer implements RecipeSerializer<CanUpgradeRecipe>
