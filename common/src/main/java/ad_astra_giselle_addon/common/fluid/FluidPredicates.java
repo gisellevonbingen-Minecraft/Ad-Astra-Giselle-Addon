@@ -19,6 +19,11 @@ public class FluidPredicates
 		return fluid.is(tag);
 	}
 
+	public static boolean isOxygen(Fluid fluid)
+	{
+		return hasTag(fluid, ModFluidTags.OXYGEN);
+	}
+
 	public static boolean isOxygen(FluidResource fluid)
 	{
 		return hasTag(fluid, ModFluidTags.OXYGEN);

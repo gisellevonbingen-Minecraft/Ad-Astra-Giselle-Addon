@@ -2,7 +2,7 @@ package ad_astra_giselle_addon.common.content.oxygen;
 
 import org.jetbrains.annotations.Nullable;
 
-import earth.terrarium.adastra.common.tags.ModFluidTags;
+import ad_astra_giselle_addon.common.fluid.FluidPredicates;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -10,11 +10,11 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 
 public abstract class FluidHandlerOxygenStorage implements IOxygenStorage
 {
-	private final IFluidHandler fluidHandler;
+	private final IFluidHandler[] fluidHandlers;
 
-	protected FluidHandlerOxygenStorage(IFluidHandler fluidHandler)
+	protected FluidHandlerOxygenStorage(IFluidHandler... fluidHandlers)
 	{
-		this.fluidHandler = fluidHandler;
+		this.fluidHandlers = fluidHandlers;
 	}
 
 	@Override
@@ -25,16 +25,33 @@ public abstract class FluidHandlerOxygenStorage implements IOxygenStorage
 			return 0L;
 		}
 
-		int requested = (int) Math.min(amount, Integer.MAX_VALUE);
 		FluidAction action = simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE;
+		long extracted = 0L;
 
-		for (int tank = 0; tank < this.fluidHandler.getTanks(); tank++)
+		for (IFluidHandler handler : this.fluidHandlers)
 		{
-			FluidStack fluid = this.fluidHandler.getFluidInTank(tank);
+			int requested = (int) Math.min(amount - extracted, Integer.MAX_VALUE);
+			extracted += this.drainOxygen(handler, requested, action);
 
-			if (fluid.is(ModFluidTags.OXYGEN))
+			if (extracted >= amount)
 			{
-				FluidStack drained = this.fluidHandler.drain(fluid.copyWithAmount(requested), action);
+				break;
+			}
+
+		}
+
+		return extracted;
+	}
+
+	private int drainOxygen(IFluidHandler handler, int requested, FluidAction action)
+	{
+		for (int tank = 0; tank < handler.getTanks(); tank++)
+		{
+			FluidStack fluid = handler.getFluidInTank(tank);
+
+			if (FluidPredicates.isOxygen(fluid.getFluid()))
+			{
+				FluidStack drained = handler.drain(fluid.copyWithAmount(requested), action);
 
 				if (!drained.isEmpty())
 				{
@@ -45,7 +62,7 @@ public abstract class FluidHandlerOxygenStorage implements IOxygenStorage
 
 		}
 
-		return 0L;
+		return 0;
 	}
 
 	@Override
@@ -53,13 +70,17 @@ public abstract class FluidHandlerOxygenStorage implements IOxygenStorage
 	{
 		long amount = 0L;
 
-		for (int tank = 0; tank < this.fluidHandler.getTanks(); tank++)
+		for (IFluidHandler handler : this.fluidHandlers)
 		{
-			FluidStack fluid = this.fluidHandler.getFluidInTank(tank);
-
-			if (fluid.is(ModFluidTags.OXYGEN))
+			for (int tank = 0; tank < handler.getTanks(); tank++)
 			{
-				amount += fluid.getAmount();
+				FluidStack fluid = handler.getFluidInTank(tank);
+
+				if (FluidPredicates.isOxygen(fluid.getFluid()))
+				{
+					amount += fluid.getAmount();
+				}
+
 			}
 
 		}
@@ -72,9 +93,13 @@ public abstract class FluidHandlerOxygenStorage implements IOxygenStorage
 	{
 		long capacity = 0L;
 
-		for (int tank = 0; tank < this.fluidHandler.getTanks(); tank++)
+		for (IFluidHandler handler : this.fluidHandlers)
 		{
-			capacity += this.fluidHandler.getTankCapacity(tank);
+			for (int tank = 0; tank < handler.getTanks(); tank++)
+			{
+				capacity += handler.getTankCapacity(tank);
+			}
+
 		}
 
 		return capacity;
