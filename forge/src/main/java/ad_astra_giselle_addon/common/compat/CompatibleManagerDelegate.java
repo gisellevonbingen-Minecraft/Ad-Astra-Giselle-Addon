@@ -13,6 +13,7 @@ import ad_astra_giselle_addon.common.compat.pneumaticcraft.PneumaticCraftCompat;
 import ad_astra_giselle_addon.common.compat.redstonearsenal.RedstoneArsenalCompat;
 import ad_astra_giselle_addon.common.compat.sophisticatedbackpacks.SophisticatedBackpacksCompat;
 import ad_astra_giselle_addon.common.compat.tconstruct.TConstructCompat;
+import ad_astra_giselle_addon.common.compat.travelersbackpack.TravelersBackpackCompat;
 import ad_astra_giselle_addon.common.content.oxygen.IOxygenStorage;
 import earth.terrarium.botarium.common.item.ItemStackHolder;
 
@@ -26,6 +27,7 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	public static final TConstructCompat TCONSTRUCT;
 	public static final AllthemodiumCompat ALL_THE_MODIUM;
 	public static final SophisticatedBackpacksCompat SOPHISTICATED_BACKPACKS;
+	public static final TravelersBackpackCompat TRAVELERS_BACKPACK;
 
 	static
 	{
@@ -37,6 +39,7 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 		mods.add(TCONSTRUCT = new TConstructCompat());
 		mods.add(ALL_THE_MODIUM = new AllthemodiumCompat());
 		mods.add(SOPHISTICATED_BACKPACKS = new SophisticatedBackpacksCompat());
+		mods.add(TRAVELERS_BACKPACK = new TravelersBackpackCompat());
 
 		MODS = Collections.unmodifiableList(mods);
 	}
@@ -51,6 +54,16 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	@Nullable
 	public IOxygenStorage getOxygenStorage(ItemStackHolder item)
 	{
+		if (TRAVELERS_BACKPACK.isLoaded())
+		{
+			IOxygenStorage storage = TRAVELERS_BACKPACK.getOxygenStorage(item);
+			if (storage != null)
+			{
+				return storage;
+			}
+
+		}
+
 		if (SOPHISTICATED_BACKPACKS.isLoaded())
 		{
 			IOxygenStorage storage = SOPHISTICATED_BACKPACKS.getOxygenStorage(item);

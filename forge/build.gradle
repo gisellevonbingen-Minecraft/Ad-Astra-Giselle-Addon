@@ -94,6 +94,7 @@ dependencies {
     implementation fg.deobf("curse.maven:mantle-74924:${mantle_file}")
     implementation fg.deobf("curse.maven:sophisticated-backpacks-422301:${sophisticated_backpacks_file}")
     implementation fg.deobf("curse.maven:sophisticated-core-618298:${sophisticated_core_file}")
+    implementation fg.deobf("curse.maven:travelers-backpack-321117:${travelers_backpack_file}")
 
     // Runtiem Only
     runtimeOnly fg.deobf("curse.maven:the-one-probe-245211:${top_file}")

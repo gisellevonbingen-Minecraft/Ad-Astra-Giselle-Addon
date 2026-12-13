@@ -1,0 +1,28 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"conditions": [
+		{
+			"type": "forge:mod_loaded",
+			"modid": "travelersbackpack"
+		}
+	],
+	"pattern": [
+		" N ",
+		"OCO",
+		"OOO"
+	],
+	"key": {
+		"N": {
+			"tag": "ad_astra:netherite_ingots"
+		},
+		"O": {
+			"tag": "ad_astra:ostrum_plates"
+		},
+		"C": {
+			"item": "ad_astra_giselle_addon:trbackpack_oxygen_can_upgrade"
+		}
+	},
+	"result": {
+		"item": "ad_astra_giselle_addon:trbackpack_netherite_oxygen_can_upgrade"
+	}
+}
