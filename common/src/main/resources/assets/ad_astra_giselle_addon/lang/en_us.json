@@ -9,6 +9,10 @@
   "item.ad_astra_giselle_addon.spbackbacks_oxygen_can_upgrade.tooltip": "Supplies Space Breathing with oxygen from the backpack's Tank Upgrade.",
   "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade": "Netherite Oxygen Can Upgrade",
   "item.ad_astra_giselle_addon.spbackbacks_netherite_oxygen_can_upgrade.tooltip": "Supplies Space Breathing with oxygen from the backpack's Tank Upgrade, including on hot planets.",
+  "item.ad_astra_giselle_addon.trbackpack_oxygen_can_upgrade": "Oxygen Can Upgrade",
+  "item.ad_astra_giselle_addon.trbackpack_oxygen_can_upgrade.tooltip": "Install this in a upgrade slot alongside a Tanks Upgrade to supply Space Breathing from its tanks.",
+  "item.ad_astra_giselle_addon.trbackpack_netherite_oxygen_can_upgrade": "Netherite Oxygen Can Upgrade",
+  "item.ad_astra_giselle_addon.trbackpack_netherite_oxygen_can_upgrade.tooltip": "Install this in a upgrade slot alongside a Tanks Upgrade to supply Space Breathing from its tanks, including on hot planets.",
   "item.ad_astra_giselle_addon.netherite_oxygen_can": "Netherite Oxygen Can",
   "item.ad_astra_giselle_addon.creative_oxygen_can": "Creative Oxygen Can",
   

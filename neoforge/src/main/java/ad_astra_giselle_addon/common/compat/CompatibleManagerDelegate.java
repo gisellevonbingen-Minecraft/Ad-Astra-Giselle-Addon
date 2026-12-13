@@ -11,6 +11,7 @@ import ad_astra_giselle_addon.common.compat.curios.CuriosCompat;
 import ad_astra_giselle_addon.common.compat.mekanism.MekanismCompat;
 import ad_astra_giselle_addon.common.compat.pneumaticcraft.PneumaticCraftCompat;
 import ad_astra_giselle_addon.common.compat.sophisticatedbackpacks.SophisticatedBackpacksCompat;
+import ad_astra_giselle_addon.common.compat.travelersbackpack.TravelersBackpackCompat;
 import ad_astra_giselle_addon.common.content.oxygen.IOxygenStorage;
 import ad_astra_giselle_addon.common.item.StorageSlotContext;
 
@@ -22,6 +23,7 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	public static final PneumaticCraftCompat PNEUMATICCRAFT;
 	public static final AllthemodiumCompat ALL_THE_MODIUM;
 	public static final SophisticatedBackpacksCompat SOPHISTICATED_BACKPACKS;
+	public static final TravelersBackpackCompat TRAVELERS_BACKPACK;
 
 	static
 	{
@@ -31,6 +33,7 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 		mods.add(PNEUMATICCRAFT = new PneumaticCraftCompat());
 		mods.add(ALL_THE_MODIUM = new AllthemodiumCompat());
 		mods.add(SOPHISTICATED_BACKPACKS = new SophisticatedBackpacksCompat());
+		mods.add(TRAVELERS_BACKPACK = new TravelersBackpackCompat());
 
 		MODS = Collections.unmodifiableList(mods);
 	}
@@ -45,6 +48,17 @@ public class CompatibleManagerDelegate implements CompatibleManager.Delegate
 	@Nullable
 	public IOxygenStorage getOxygenStorage(StorageSlotContext slot)
 	{
+		if (TRAVELERS_BACKPACK.isLoaded())
+		{
+			IOxygenStorage storage = TRAVELERS_BACKPACK.getOxygenStorage(slot);
+
+			if (storage != null)
+			{
+				return storage;
+			}
+
+		}
+
 		if (SOPHISTICATED_BACKPACKS.isLoaded())
 		{
 			IOxygenStorage storage = SOPHISTICATED_BACKPACKS.getOxygenStorage(slot);

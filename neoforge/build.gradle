@@ -62,6 +62,7 @@ dependencies {
     implementation "net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${mc_version}"
     implementation "curse.maven:sophisticated-backpacks-422301:${sophisticated_backpacks_file}"
     implementation "curse.maven:sophisticated-core-618298:${sophisticated_core_file}"
+    implementation "curse.maven:travelers-backpack-321117:${travelers_backpack_file}"
 
     // Runtiem Only
     runtimeOnly "curse.maven:the-one-probe-245211:${top_file}"
