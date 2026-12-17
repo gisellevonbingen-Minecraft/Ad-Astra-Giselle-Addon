@@ -1,10 +1,45 @@
 package ad_astra_giselle_addon.common.compat.sophisticatedbackpacks;
 
+import org.jetbrains.annotations.Nullable;
+
 import ad_astra_giselle_addon.common.content.oxygen.FluidHandlerOxygenStorage;
+import ad_astra_giselle_addon.common.content.oxygen.IOxygenStorage;
+import ad_astra_giselle_addon.common.item.StorageSlotContext;
+import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper;
+import net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.IBackpackWrapper;
 import net.p3pp3rf1y.sophisticatedcore.api.IStorageFluidHandler;
 
 public class BackpackOxygenStorage extends FluidHandlerOxygenStorage
 {
+	@Nullable
+	public static IOxygenStorage getOxygenStorage(StorageSlotContext slot)
+	{
+		IBackpackWrapper backpackWrapper = BackpackWrapper.fromStack(slot.getLiveOrSlotStack());
+
+		if (!backpackWrapper.supportsBackpackContents())
+		{
+			return null;
+		}
+
+		IStorageFluidHandler fluidHandler = backpackWrapper.getFluidHandler().orElse(null);
+
+		if (fluidHandler == null)
+		{
+			return null;
+		}
+
+		for (OxygenCanUpgradeItem.Wrapper wrapper : backpackWrapper.getUpgradeHandler().getTypeWrappers(OxygenCanUpgradeItem.UPGRADE_TYPE))
+		{
+			if (wrapper.isEnabled())
+			{
+				return new BackpackOxygenStorage(fluidHandler, wrapper.canUseOnCold(), wrapper.canUseOnHot());
+			}
+
+		}
+
+		return null;
+	}
+
 	private final boolean canUseOnCold;
 	private final boolean canUseOnHot;
 
