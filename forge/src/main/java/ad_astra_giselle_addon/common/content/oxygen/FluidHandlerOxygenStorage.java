@@ -3,7 +3,6 @@ package ad_astra_giselle_addon.common.content.oxygen;
 import org.jetbrains.annotations.Nullable;
 
 import ad_astra_giselle_addon.common.fluid.FluidPredicates;
-import earth.terrarium.adastra.common.tags.ModFluidTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
