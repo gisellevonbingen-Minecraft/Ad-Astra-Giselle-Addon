@@ -13,6 +13,7 @@ import ad_astra_giselle_addon.common.compat.CompatibleMod;
 import ad_astra_giselle_addon.common.content.oxygen.FluidHandlerOxygenStorage;
 import ad_astra_giselle_addon.common.content.oxygen.IOxygenStorage;
 import ad_astra_giselle_addon.common.item.StorageSlotContext;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -20,6 +21,11 @@ import net.minecraft.world.item.ItemStack;
 public class TravelersBackpackCompat extends CompatibleMod
 {
 	public static final String MOD_ID = "travelersbackpack";
+
+	public static ResourceLocation rl(String path)
+	{
+		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	}
 
 	@Override
 	public String getModId()
